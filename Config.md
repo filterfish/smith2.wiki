@@ -1,4 +1,4 @@
-Smith requires some level of configuration and consequently requires a config file. Smith tries to clever (you might argue to clever but this will probably be simplifed in a future version) about finding the config. It searches in order:
+Smith requires some level of configuration and consequently requires a config file (`.smithrc` or `smithrc`). Smith tries to clever (you might argue too clever but this will probably be simplified in a future version) about finding the config. It searches in order:
 
 `./.smithrc`
 all parent directories up to `$HOME`
@@ -21,7 +21,7 @@ In addition to the config the following parameters can be set using environment 
 The environment variables (in case it's not obvious) are the upper case version of the config parameter prefixed with `SMITH_`.
 
 
-== Full example
+## Full example
 
 ```
 [smith]
@@ -80,8 +80,7 @@ type      = "stderr"
 # vim: ft=toml
 ```
 
-== Concise Example
-
+## Concise Example
 ```
 # Change according to your local broker.
 [amqp.broker]
