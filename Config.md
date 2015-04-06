@@ -20,7 +20,7 @@ The environment variables (in case it's not obvious) are the upper case version 
 
 ## Full example
 
-```
+```toml
 [smith]
 timeout = 8
 namespace = "smith"
@@ -78,7 +78,7 @@ type      = "stderr"
 ```
 
 ## Concise Example
-```
+```toml
 [agency]
 acl_directories = "~/dev/ruby/acls"
 agent_directories = "~/dev/ruby/smith2/agents"
