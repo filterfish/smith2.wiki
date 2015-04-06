@@ -1,25 +1,22 @@
-Smith requires some level of configuration and consequently requires a config file (`.smithrc` or `smithrc`). Smith tries to clever (you might argue too clever but this will probably be simplified in a future version) about finding the config. It searches in order:
+Smith requires some level of configuration and uses either a config file or environment variables to provide this. It has defaults for all variables apart from `agent_directories` and `acl_directories` which must be specified. There are only four environment variables so if a more elaborate configuration is required a config file will have to be supplied.
+
+Smith searches for a config file in the following places:
 
 `./.smithrc`
-all parent directories up to `$HOME`
 `$HOME/.smithrc`
 `/etc/smithrc`
 `/etc/smith/smithrc`
 
-It has defaults which //should// be OK for development but will almost certainly require changing for production or testing.
-
 The config is written using [toml](https://github.com/toml-lang/toml) and the full list of config parameters are shown below. I have included an example of a minimal config such that might be suitable for dev (if the defaults aren't appropriate).
-
 
 In addition to the config the following parameters can be set using environment variables:
 
-* SMITH_PID_DIRECTORY
-* SMITH_CACHE_DIRECTORY
-* SMITH_ACL_DIRECTORIES
-* SMITH_AGENT_DIRECTORIES
+* `SMITH_PID_DIRECTORY`
+* `SMITH_CACHE_DIRECTORY`
+* `SMITH_ACL_DIRECTORIES`
+* `SMITH_AGENT_DIRECTORIES`
 
 The environment variables (in case it's not obvious) are the upper case version of the config parameter prefixed with `SMITH_`.
-
 
 ## Full example
 
@@ -43,7 +40,7 @@ epoll = true
 kqueue = false
 
 [agency]
-# The the agency pid path. This can be overriden on the command line.
+# The the agency pid path. This can be overridden on the command line.
 pid_directory = "/run/smith"
 cache_directory = "/var/cache/smith"
 agent_directories = "~/dev/ruby/smith2/agents"
@@ -82,11 +79,9 @@ type      = "stderr"
 
 ## Concise Example
 ```
-# Change according to your local broker.
-[amqp.broker]
-host = "localhost"
-port = 5672
-user = "dev"
-password = "super secure dev password"
-vhost = "/dev"
+[agency]
+acl_directories = "~/dev/ruby/acls"
+agent_directories = "~/dev/ruby/smith2/agents"
 ```
+
+The rest of the config will be take from `$gem_root/config/smithrc.toml`.
