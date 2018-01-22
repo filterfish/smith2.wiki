@@ -6,4 +6,4 @@ To compile ruby with gdbm you need to install (Debian or something similar for t
 libgdbm-dev
 ```
 
-and the recompile.
+and then recompile Ruby.
